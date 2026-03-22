@@ -1,0 +1,139 @@
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.history-loading,
+.history-error,
+.history-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.history-error { color: #ff6b6b; }
+
+/* Stats */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 24px;
+}
+
+.stat { text-align: center; }
+
+.stat-val {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.emotion-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.emotion-dot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  opacity: 0.85;
+  color: #000;
+  font-weight: 600;
+}
+
+.dot-count { font-variant-numeric: tabular-nums; }
+
+/* Session list */
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--emotion-color, var(--border));
+  transition: border-color 0.2s;
+}
+
+.session-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.session-emoji { font-size: 1.8rem; }
+
+.session-emotion {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  color: var(--emotion-color, var(--text));
+}
+
+.session-date {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.session-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.session-playlist {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.session-playlist:hover { text-decoration: underline; }
+.session-playlist.muted { color: var(--muted); }
+
+.session-msg {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.session-delete {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.session-delete:hover {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}

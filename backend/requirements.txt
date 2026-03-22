@@ -1,0 +1,14 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+pydantic-settings==2.3.0
+sqlalchemy==2.0.30
+httpx==0.27.0
+python-multipart==0.0.9
+pillow==10.3.0
+
+# ML (comment out if not using real model)
+# torch==2.3.0
+# torchvision==0.18.0
+# opencv-python-headless==4.9.0.80
+# numpy==1.26.4

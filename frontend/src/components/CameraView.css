@@ -1,0 +1,203 @@
+.cam-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 40px 80px rgba(0,0,0,0.4);
+}
+
+.cam-feed-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: #080810;
+  overflow: hidden;
+}
+
+.cam-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1) scale(1.5);
+}
+.cam-feed.active { opacity: 1; }
+
+.cam-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cam-icon-wrap {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.2);
+}
+
+.cam-placeholder p {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  margin: 0;
+}
+
+.cam-placeholder span {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.15);
+}
+
+.cam-countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+}
+
+.cam-countdown span {
+  font-family: var(--font-head);
+  font-size: 8rem;
+  font-weight: 800;
+  color: var(--ec, #a78bfa);
+  animation: countpop 0.8s ease;
+  text-shadow: 0 0 60px var(--ec, #a78bfa);
+}
+
+@keyframes countpop {
+  0% { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cam-live-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--ec, #a78bfa);
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 8px var(--ec, #a78bfa);
+}
+
+.live-emotion {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.live-conf {
+  font-size: 0.72rem;
+  color: var(--ec, #a78bfa);
+  font-weight: 600;
+}
+
+.cam-error {
+  margin: 16px 16px 0;
+  padding: 12px 16px;
+  background: rgba(255,77,77,0.08);
+  border: 1px solid rgba(255,77,77,0.2);
+  border-radius: 12px;
+  color: #ff6b6b;
+  font-size: 0.82rem;
+}
+
+.cam-controls {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+}
+
+.cam-btn {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cam-btn-primary {
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(167,139,250,0.3);
+}
+.cam-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(167,139,250,0.5);
+}
+
+.cam-btn-stop {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  flex: 0 0 auto;
+  padding: 14px 20px;
+}
+.cam-btn-stop:hover {
+  background: rgba(255,77,77,0.1);
+  border-color: rgba(255,77,77,0.3);
+  color: #ff6b6b;
+}
+
+.cam-btn-match {
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(167,139,250,0.25);
+}
+.cam-btn-match:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(167,139,250,0.45);
+}
+.cam-btn-match.loading { opacity: 0.7; }
+.cam-btn-match:disabled { cursor: not-allowed; }
+
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
